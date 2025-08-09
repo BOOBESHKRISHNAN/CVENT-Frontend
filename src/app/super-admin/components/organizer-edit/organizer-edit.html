@@ -1,0 +1,54 @@
+<div class="layout">
+    <div class="main-content">
+      <form [formGroup]="organizerForm" (ngSubmit)="onSubmit()" class="edit-container">
+        <h2>Edit Organizer</h2>
+  
+        <div>
+          <label>First Name</label>
+          <input formControlName="firstName" />
+          <div *ngIf="submitted && organizerForm.controls['firstName'].errors">
+            <small>First Name is required</small>
+          </div>
+        </div>
+
+        <div>
+            <label>Last Name</label>
+            <input formControlName="lastName" />
+            <div *ngIf="submitted && organizerForm.controls['firstName'].errors">
+              <small>Last Name is required</small>
+            </div>
+          </div>
+  
+        <div>
+          <label>Email</label>
+          <input formControlName="email" />
+          <div *ngIf="submitted && organizerForm.controls['email'].errors">
+            <small>Valid email is required</small>
+          </div>
+        </div>
+  
+        <div>
+          <label>Phone</label>
+          <input formControlName="phone" />
+          <div *ngIf="submitted && organizerForm.controls['phone'].errors">
+            <small>Phone is required</small>
+          </div>
+        </div>
+  
+        <!-- <div>
+          <label>Organization</label>
+          <input formControlName="organization" />
+          <div *ngIf="submitted && organizerForm.controls['organization'].errors">
+            <small>Organization is required</small>
+          </div>
+        </div> -->
+  
+        <button type="submit">Update Organizer</button>
+        <div *ngIf="submitted && organizerForm.invalid" class="error">
+          Please correct the highlighted fields.
+        </div>
+      </form>
+    </div>
+    <footer></footer>
+  </div>
+  

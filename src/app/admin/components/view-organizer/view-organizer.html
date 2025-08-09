@@ -1,0 +1,23 @@
+<div class="layout">
+
+  <div class="main-content">
+    <div class="events-container">
+      <h2>Registered Organizers</h2>
+
+      <div *ngIf="loading">Loading organizers...</div>
+      <div *ngIf="!loading && organizers.length === 0">No organizers found.</div>
+
+      <div *ngIf="!loading && organizers.length > 0" class="event-list">
+        <div class="event-card" *ngFor="let user of organizers">
+          <div class="event-header">
+            <h3>{{ user.firstName }} {{ user.lastName }}</h3>
+            <button class="edit-button" (click)="editOrganizer(user)">Edit</button>
+          </div>
+          <p><strong>ID:</strong> {{ user.id }}</p>
+          <p><strong>Email:</strong> {{ user.email }}</p>
+          <p><strong>Contact Number:</strong> {{ user.contactNumber }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

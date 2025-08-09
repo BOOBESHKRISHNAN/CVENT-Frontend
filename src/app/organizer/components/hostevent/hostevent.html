@@ -1,0 +1,82 @@
+<!-- 
+<div class="dashboard-container">
+
+
+<div class="host-container">
+    <h2>Host a New Event</h2>
+    <form (ngSubmit)="submitEvent()" #eventForm="ngForm">
+    <label>Title:</label>
+    <input type="text" [(ngModel)]="event.title" name="title" required />
+     
+        <label>Description:</label>
+    <textarea [(ngModel)]="event.description" name="description" required></textarea>
+     
+        <label>Start Date:</label>
+    <input type="datetime-local" [(ngModel)]="event.startDate" name="startDate" required />
+     
+        <label>End Date:</label>
+    <input type="datetime-local" [(ngModel)]="event.endDate" name="endDate" required />
+     
+        <label>Location:</label>
+    
+        <select [(ngModel)]="event.locationId" name="locationId" required>
+        <option value="" disabled selected>Select a location</option>
+        <option *ngFor="let loc of locations" [value]="loc.id">{{ loc.name }}</option>
+        </select>
+     
+        <label>Ticket Price:</label>
+    <input type="number" [(ngModel)]="event.ticketPrice" name="ticketPrice" required min="0" />
+     
+        <button type="submit" [disabled]="!eventForm.form.valid">Host Event</button>
+    </form>
+     
+      <p class="success" *ngIf="successMessage">{{ successMessage }}</p>
+    </div>
+</div>
+
+ -->
+
+ <div class="dashboard-container">
+    <div class="host-container">
+      <h2>Host a New Event</h2>
+      <form (ngSubmit)="submitEvent()" #eventForm="ngForm">
+        <div>
+          <label for="title">Title</label>
+          <input id="title" type="text" [(ngModel)]="event.title" name="title" required />
+        </div>
+  
+        <div>
+          <label for="description">Description</label>
+          <textarea id="description" [(ngModel)]="event.description" name="description" required></textarea>
+        </div>
+  
+        <div>
+          <label for="startDate">Start Date</label>
+          <input id="startDate" type="datetime-local" [(ngModel)]="event.startDate" name="startDate" required />
+        </div>
+  
+        <div>
+          <label for="endDate">End Date</label>
+          <input id="endDate" type="datetime-local" [(ngModel)]="event.endDate" name="endDate" required />
+        </div>
+  
+        <div>
+          <label for="locationId">Location</label>
+          <select id="locationId" [(ngModel)]="event.locationId" name="locationId" required>
+            <option value="" disabled selected>Select a location</option>
+            <option *ngFor="let loc of locations" [value]="loc.id">{{ loc.name }}</option>
+          </select>
+        </div>
+  
+        <div>
+          <label for="ticketPrice">Ticket Price</label>
+          <input id="ticketPrice" type="number" [(ngModel)]="event.ticketPrice" name="ticketPrice" required min="0" />
+        </div>
+  
+        <button type="submit" [disabled]="!eventForm.form.valid">Host Event</button>
+      </form>
+  
+      <p class="success" *ngIf="successMessage">{{ successMessage }}</p>
+    </div>
+  </div>
+  

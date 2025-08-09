@@ -1,0 +1,54 @@
+<div class="layout">
+ 
+  <div class="main-content">
+    <div class="events-container">
+      <h2>Upcoming Events</h2>
+
+      <div *ngIf="loading">Loading events...</div>
+
+      <div *ngIf="!loading && events.length === 0">
+        No events available at the moment.
+      </div>
+
+      <div *ngIf="!loading && events.length > 0" class="event-list">
+        <div class="event-card" *ngFor="let event of events">
+          <!-- Basic Info -->
+          <div class="event-header">
+  <h3>{{ event.title }}</h3>
+  <div class="event-actions">
+    <button class="edit-button" (click)="toggleEventDetails(event.id)">
+      {{ expandedEventId === event.id ? 'Hide Details' : 'View Details' }}
+    </button>
+    <button class="book-button" (click)="bookTicket(event.id)">
+      Book Ticket
+    </button>
+  </div>
+</div>
+          <p><strong>Starts:</strong> {{ event.startDate | date: 'longDate' }}</p>
+          <!--<p><strong>Location:</strong> {{ event.location.name }}</p>-->
+          <p><strong>Organizer Name:</strong> {{ event.organizerName }}</p>
+
+          <!-- Expanded Details -->
+          <div *ngIf="expandedEventId === event.id" class="event-details">
+            <p><strong>Description:</strong> {{ event.description }}</p>
+            <p><strong>Ends:</strong> {{ event.endDate | date: 'longDate' }}</p>
+            <p><strong>Ticket Price:</strong> ₹{{ event.ticketPrice }}</p>
+          </div>
+
+           
+          <div *ngIf="bookingEventId === event.id" class="ticket-booking">
+            <label for="ticketCount"><strong>Number of Tickets:</strong></label>
+            <input type="number" id="ticketCount" [(ngModel)]="ticketCount" min="1" />
+
+            <button class="confirm-button" (click)="confirmBooking(event.id)">Book Now</button>
+
+            <div *ngIf="bookingSuccess && bookingEventId === event.id" class="booking-success">
+  Ticket booked successfully for {{ ticketCount }} ticket(s).
+</div>
+          </div>
+         
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,96 @@
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+    background-color: #f9f9f9;
+    padding-top: 60px; /* Offset for fixed navbar */
+    box-sizing: border-box;
+  }
+  
+  .dashboard-main {
+    flex: 1;
+    padding: 2rem;
+    margin-left: 220px; /* Offset for fixed sidebar */
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+  }
+  
+  .organizer-welcome {
+    text-align: center;
+    margin: 2rem 0;
+    color: #1a237e;
+  }
+  
+  .organizer-welcome h2 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    color: #af06b5;
+  }
+  
+  .organizer-welcome p {
+    font-size: 1.2rem;
+    margin: 0;
+    color: #333;
+  }
+  
+  .tool-card {
+    background-color: #ffffff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease;
+    flex: 1 1 300px;
+    border-left: 5px solid #1a237e;
+  }
+  
+  .tool-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+  
+  .organizer-tools {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  
+  /* Optional: Highlight the number of events card */
+  .tool-card:first-of-type {
+    border-left: 5px solid #af06b5;
+    background-color: #fbe9f9;
+  }
+  
+  .dashboard-cards {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap; /* Ensures responsiveness on smaller screens */
+    margin-bottom: 2rem;
+  }
+  
+  .tool-card {
+    flex: 1 1 300px; /* Grow, shrink, and minimum width */
+    padding: 1.5rem;
+    background-color: #f9f9f9;
+    border-left: 5px solid #1a227efa;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  }
+  
+  .revenue-card {
+    border-left-color: #1a227efa;
+    background-color: #f9f9f9;
+  }
+  
+  
+  .tool-card h3 {
+    margin-top: 0;
+    color: #1a237e;
+  }
+  
+  .tool-card p {
+    font-size: 1.2rem;
+    margin: 0.5rem 0 0;
+    color: #333;
+  }
+  
+  

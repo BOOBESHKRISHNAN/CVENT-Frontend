@@ -1,0 +1,30 @@
+.card {
+    width: 320px;
+    margin: 30px auto;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    background-color: #ffffff;
+    text-align: center;
+    font-family: 'Segoe UI', sans-serif;
+  }
+  
+  .card-header {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #333;
+  }
+  
+  .card-body h1 {
+    font-size: 48px;
+    color: #007bff;
+    margin: 0;
+  }
+  
+  .card-body p {
+    font-size: 14px;
+    color: #666;
+    margin-top: 10px;
+  }
+  

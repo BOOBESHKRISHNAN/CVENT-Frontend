@@ -1,0 +1,76 @@
+/* Layout wrapper */
+.main-content {
+  margin-left: 250px; /* Adjust based on sidebar width */
+  margin-top: 60px;   /* Adjust based on navbar height */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 60px);
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* Centered form container */
+.feedback-wrapper {
+  width: 100%;
+  max-width: 600px;
+  padding: 30px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Form styling */
+.feedback-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.feedback-container h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+label {
+  margin-top: 15px;
+  font-weight: 500;
+  color: #555;
+}
+
+input.ticket-input,
+select.rating-select,
+textarea.feedback-text {
+  margin-top: 5px;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+textarea.feedback-text {
+  resize: vertical;
+}
+
+.submit-btn {
+  margin-top: 20px;
+  padding: 12px;
+  font-size: 16px;
+  background-color: #0078d4;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.submit-btn:disabled {
+  background-color: #aaa;
+  cursor: not-allowed;
+}
+
+.submit-btn:hover:not(:disabled) {
+  background-color: #005fa3;
+}

@@ -1,0 +1,50 @@
+<!-- >
+
+<div class="dashboard-container">
+
+
+<div class="myevents-container">
+<h2>My Events</h2>
+
+<div *ngIf="events.length > 0; else noEvents">
+  <div class="event-card" *ngFor="let event of events">
+    <h3>{{ event.title }}</h3>
+    <p><strong>Start Date:</strong> {{ event.startDate | date }}</p>
+    <p><strong>End Date:</strong> {{ event.endDate | date }}</p>
+    <p><strong>Location:</strong> {{ event.locationName }}</p>
+    <p><strong>Price:</strong> ₹{{ event.ticketPrice }}</p>
+    <p><strong>Description:</strong>{{ event.description }}</p>
+  </div>
+</div>
+
+<ng-template #noEvents>
+  <p>No events found.</p>
+</ng-template>
+</div>
+</div>
+
+ -->
+ <div class="layout">
+  <div class="main-content">
+    <div class="events-container">
+      <h2>My Events</h2>
+
+      <div *ngIf="events.length > 0; else noEvents">
+        <div class="event-list">
+          <div class="event-card" *ngFor="let event of events">
+            <h3>{{ event.title }}</h3>
+            <p><strong>Start Date:</strong> {{ event.startDate | date }}</p>
+            <p><strong>End Date:</strong> {{ event.endDate | date }}</p>
+            <p><strong>Location:</strong> {{ event.locationName }}</p>
+            <p><strong>Price:</strong> ₹{{ event.ticketPrice }}</p>
+            <p><strong>Description:</strong> {{ event.description }}</p>
+          </div>
+        </div>
+      </div>
+
+      <ng-template #noEvents>
+        <p class="no-events">No events found.</p>
+      </ng-template>
+    </div>
+  </div>
+</div>

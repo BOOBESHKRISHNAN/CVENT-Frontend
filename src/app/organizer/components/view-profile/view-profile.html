@@ -1,0 +1,43 @@
+<!-- 
+<div class="dashboard-container">
+
+<div class="profile-container" *ngIf="user">
+  <h2>My Profile</h2>
+  <div class="profile-card">
+    <p><strong>First Name:</strong> {{ user.firstName }}</p>
+    <p><strong>Last Name:</strong> {{ user.lastName }}</p>
+    <p><strong>Email:</strong> {{ user.email }}</p>
+  </div>
+</div>
+
+<div *ngIf="!user">
+  <p>Loading profile...</p>
+</div>
+</div>
+ -->
+
+ <div class="profile-container" *ngIf="user; else loadingTemplate">
+  <h2>My Profile</h2>
+
+  <div class="profile-field">
+    <label>First Name:</label>
+    <span>{{ user.firstName }}</span>
+  </div>
+
+  <div class="profile-field">
+    <label>Last Name:</label>
+    <span>{{ user.lastName }}</span>
+  </div>
+
+  <div class="profile-field">
+    <label>Email:</label>
+    <span>{{ user.email }}</span>
+  </div>
+</div>
+
+<ng-template #loadingTemplate>
+  <div class="profile-container">
+    <h2>Loading profile...</h2>
+  </div>
+</ng-template>
+

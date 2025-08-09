@@ -1,0 +1,83 @@
+/* Layout structure */
+.layout {
+  display: flex;
+  margin-top: 60px;
+  height: calc(100vh - 60px);
+  overflow: hidden;
+}
+
+.main-content {
+  margin-left: 220px;
+  padding: 40px;
+  overflow-y: auto;
+  flex-grow: 1;
+  /* background-color: #f5f7fa; */
+  background-color: #ffffff;
+  scrollbar-width: none;
+}
+
+/* Container for users */
+.events-container {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 20px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Title */
+.events-container h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #af06b5;
+}
+
+/* List of user cards */
+.event-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Individual user card */
+.event-card {
+  padding: 20px;
+  background-color: #ffffff;
+  border-left: 4px solid #af06b5;
+  border-radius: 8px;
+  box-shadow: 5px 2px 2px 2px rgba(0, 0, 0, 0.1); 
+}
+
+/* Header inside user card (name + edit button) */
+.event-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* User name */
+.event-card h3 {
+  margin-top: 0;
+  color: #15191d;
+}
+
+/* User details */
+.event-card p {
+  margin: 8px 0;
+  color: #555;
+}
+
+/* Edit button */
+.edit-button {
+  background-color: #af06b5bc;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.edit-button:hover {
+  background-color: #af06b5;
+}

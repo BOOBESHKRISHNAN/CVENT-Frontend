@@ -1,0 +1,117 @@
+<!-- 
+   <div class="edit-container">
+    <form [formGroup]="eventForm" (ngSubmit)="true">
+      <h2>Edit Event</h2>
+  
+      <div>
+        <label for="title">Title</label>
+        <input id="title" formControlName="title" type="text" />
+        <small *ngIf="eventForm.get('title')?.invalid && eventForm.get('title')?.touched">
+          Title is required.
+        </small>
+      </div>
+  
+      <div>
+        <label for="startDate">Start Date</label>
+        <input id="startDate" formControlName="startDate" type="date" />
+        <small *ngIf="eventForm.get('startDate')?.invalid && eventForm.get('startDate')?.touched">
+          Start date is required.
+        </small>
+      </div>
+  
+      <div>
+        <label for="endDate">End Date</label>
+        <input id="endDate" formControlName="endDate" type="date" />
+        <small *ngIf="eventForm.get('endDate')?.invalid && eventForm.get('endDate')?.touched">
+          End date is required.
+        </small>
+      </div>
+  
+      <div>
+        <label for="locationId">Location</label>
+        <select id="locationId" formControlName="locationId">
+          <option value="">Select a location</option>
+          <option *ngFor="let loc of locations" [value]="loc.id">{{ loc.name }}</option>
+        </select>
+        <small *ngIf="eventForm.get('locationId')?.invalid && eventForm.get('locationId')?.touched">
+          Location is required.
+        </small>
+      </div>
+  
+      <div>
+        <label for="organizerName">Organizer Name</label>
+        <input id="organizerName" formControlName="organizerName" type="text" />
+        <small *ngIf="eventForm.get('organizerName')?.invalid && eventForm.get('organizerName')?.touched">
+          Organizer name is required.
+        </small>
+      </div>
+  
+      <button type="submit">Update Event</button>
+    </form>
+  </div>
+   -->
+  
+   <div class="edit-container">
+    <form [formGroup]="eventForm" (ngSubmit)="onSubmit()">
+      <h2>Edit Event</h2>
+  
+      <div>
+        <label for="title">Title</label>
+        <input id="title" formControlName="title" type="text" />
+        <small *ngIf="eventForm.get('title')?.invalid && eventForm.get('title')?.touched">
+          Title is required.
+        </small>
+      </div>
+  
+      <div>
+        <label for="description">Description</label>
+        <textarea id="description" formControlName="description"></textarea>
+      </div>
+  
+      <div>
+        <label for="startDate">Start Date</label>
+        <input id="startDate" formControlName="startDate" type="datetime-local" />
+        <small *ngIf="eventForm.get('startDate')?.invalid && eventForm.get('startDate')?.touched">
+          Start date is required.
+        </small>
+      </div>
+  
+      <div>
+        <label for="endDate">End Date</label>
+        <input id="endDate" formControlName="endDate" type="datetime-local" />
+        <small *ngIf="eventForm.get('endDate')?.invalid && eventForm.get('endDate')?.touched">
+          End date is required.
+        </small>
+      </div>
+  
+      <div>
+        <label for="locationId">Location</label>
+        <select id="locationId" formControlName="locationId">
+          <option value="">Select a location</option>
+          <option *ngFor="let loc of locations" [value]="loc.id">{{ loc.name }}</option>
+        </select>
+        <small *ngIf="eventForm.get('locationId')?.invalid && eventForm.get('locationId')?.touched">
+          Location is required.
+        </small>
+      </div>
+  
+      <div>
+        <label for="ticketPrice">Ticket Price</label>
+        <input id="ticketPrice" formControlName="ticketPrice" type="number" step="1" />
+        <small *ngIf="eventForm.get('ticketPrice')?.invalid && eventForm.get('ticketPrice')?.touched">
+          Ticket price must be a positive number.
+        </small>
+      </div>
+  
+      <div>
+        <label for="organizerName">Organizer Name</label>
+        <input id="organizerName" formControlName="organizerName" type="text" />
+        <small *ngIf="eventForm.get('organizerName')?.invalid && eventForm.get('organizerName')?.touched">
+          Organizer name is required.
+        </small>
+      </div>
+  
+      <button type="submit">Update Event</button>
+    </form>
+  </div>
+  

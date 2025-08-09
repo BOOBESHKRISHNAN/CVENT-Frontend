@@ -1,0 +1,24 @@
+
+<div class="dashboard-container">
+
+<h2 style="text-align: center; margin: 30px 0; padding-top: 120px;">All Feedback Entries</h2>
+
+<div *ngFor="let feedback of feedbacks" class="feedback-card">
+  <h3>{{ feedback.eventName }}</h3>
+  <ul>
+    <li><strong>Feedback ID:</strong> {{ feedback.feedbackId }}</li>
+    <li><strong>Event ID:</strong> {{ feedback.eventId }}</li>
+    <li><strong>Ticket ID:</strong> {{ feedback.ticketID }}</li>
+    <li><strong>User ID:</strong> {{ feedback.userId }}</li>
+    <li><strong>Rating:</strong> {{ feedback.rating }} / 10</li>
+    <li><strong>Comments:</strong> {{ feedback.comments }}</li>
+    <li><strong>Submitted:</strong> {{ feedback.submittedTimestamp | date:'medium' }}</li>
+  </ul>
+</div>
+
+<!-- Optional: Show message when no feedbacks are available -->
+<div *ngIf="feedbacks.length === 0" class="no-feedback">
+  <p>No feedbacks available at the moment.</p>
+</div>
+</div>
+

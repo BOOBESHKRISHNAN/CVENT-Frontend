@@ -1,0 +1,40 @@
+<div class="main-content">
+<div class="confirmation-container" *ngIf="eventDetails; else noBooking">
+  <h2>Ticket Confirmation</h2>
+
+  <div class="event-details">
+    <h3>{{ eventDetails.title }}</h3>
+<p><strong>Start Date:</strong> {{ eventDetails.startDate }}</p>
+<p><strong>End Date:</strong> {{ eventDetails.endDate }}</p>
+<p><strong>Organizer:</strong> {{ eventDetails.organizerName }}</p>
+    <p><strong>Ticket Price:</strong> ₹{{ ticketPrice }}</p>
+    <p><strong>Tickets Booked:</strong> {{ ticketCount }}</p>
+    <p><strong>Total Amount:</strong> ₹{{ totalAmount }}</p>
+  </div>
+
+  <div class="button-group">
+    <button class="cancel-btn" (click)="cancelBooking()">Cancel Booking</button>
+    <button class="pay-btn" (click)="openPaymentModal()">Proceed to Pay</button>
+  </div>
+</div>
+<div *ngIf="message" class="status-message">
+  {{ message }}
+</div>
+<div class="modal-backdrop" *ngIf="showPaymentModal">
+    <div class="modal-box">
+      <h3>Confirm Payment</h3>
+      <p>Do you want to proceed with the payment?</p>
+      <div class="modal-actions">
+      <button (click)="confirmPayment()">Yes, Pay</button>
+      <button (click)="closePaymentModal()">Cancel</button>
+    </div>
+    </div>
+
+  </div>
+
+
+<ng-template #noBooking>
+  <p>No booking information found. Redirecting...</p>
+</ng-template>
+
+</div>

@@ -1,0 +1,243 @@
+body,
+html {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f7f9; /* Light background for the page */
+  color: #333; /* Default text color */
+}
+ 
+/* Header Styling */
+.header {
+  background-color: #fff; /* White background for header */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+  position: sticky; /* Makes header stick to the top when scrolling */
+  top: 0;
+  z-index: 1000; /* Ensures header is above other content */
+}
+ 
+.navbar {
+  display: flex;
+  justify-content: space-between; /* Puts logo on left, buttons on right */
+  align-items: center; /* Vertically centers items */
+  padding: 1rem 5%; /* Padding around the navbar content */
+}
+ 
+.logo {
+  font-size: 2.3rem;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  font-weight: bolder;
+  color: #af06b5; /* Primary blue color for logo */
+}
+ 
+.nav-links button {
+  background-color: #af06b5bc; /* Blue background for buttons */
+  color: #fff; /* White text on buttons */
+  border: none;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 5px; /* Rounded corners for buttons */
+  cursor: pointer;
+  transition: background-color 0.3s ease; /* Smooth hover effect */
+  margin-left: 1rem; /* Space between buttons */
+}
+ 
+.nav-links button:hover {
+  background-color:#af06b5; /* Darker blue on hover */
+}
+ 
+/* Main Content Area */
+.main-content {
+  padding: 2rem 5%; /* Padding around the main content sections */
+}
+ 
+/* Hero Section Styling */
+.hero {
+  text-align: center;
+  padding: 4rem 0;
+  background: linear-gradient(135deg, #eaf2ff, #ffffff); /* Light blue to white gradient */
+  border-radius: 10px;
+  margin-bottom: 3rem;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05); /* Soft shadow */
+}
+ 
+.hero h1 {
+  font-size: 3rem;
+  color: #1a237e; /* Dark blue heading */
+  margin-bottom: 0.5rem;
+}
+ 
+.hero p {
+  font-size: 1.2rem;
+  color: #555;
+  max-width: 600px;
+  margin: 0 auto; /* Centers the paragraph */
+}
+ 
+/* About Us Section Styling */
+.about-us {
+  background-color: #fff;
+  padding: 2.5rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+  margin-bottom: 3rem; /* Space below this section */
+}
+ 
+.about-us h2 {
+  font-size: 2rem;
+  color: #1a237e;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+ 
+.about-us p {
+  font-size: 1.1rem;
+  line-height: 1.6; /* Improved readability */
+  margin-bottom: 1rem;
+  text-align: justify; /* Justified text for a clean look */
+}
+ 
+/* Upcoming Events Section Styling */
+.upcoming-events {
+  margin-top: 3rem;
+  padding: 2.5rem;
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+ 
+.upcoming-events h2 {
+  font-size: 2rem;
+  color: #af06b5bc;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+ 
+/* Messages (Loading, Error, No Events) */
+.loading-message,
+.error-message,
+.no-events-message {
+  text-align: center;
+  font-size: 1.1rem;
+  color: #666;
+  padding: 1rem;
+  border-radius: 5px;
+  margin-bottom: 1.5rem;
+}
+ 
+.error-message {
+  background-color: #ffebee; /* Light red background */
+  color: #d32f2f; /* Dark red text */
+  border: 1px solid #d32f2f; /* Red border */
+}
+ 
+/* Event Cards Container (Grid Layout) */
+.event-cards-container {
+  display: grid;
+  /* Responsive grid: auto-fill columns, min width 300px, max 1fr */
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem; /* Space between grid items */
+}
+ 
+/* Individual Event Card Styling */
+.event-card {
+  background: linear-gradient(135deg, #eaf2ff, #ffffff);
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column; /* Stacks content vertically */
+  justify-content: space-between; /* Pushes button to bottom */
+  transition: transform 0.2s ease-in-out; /* Smooth hover effect */
+}
+ 
+.event-card:hover {
+  transform: translateY(-5px); /* Lifts card slightly on hover */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* More pronounced shadow on hover */
+}
+ 
+.event-card h3 {
+  font-size: 1.5rem;
+  color: #1a237e;
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+  text-align: center;
+}
+ 
+.event-description {
+  font-size: 0.95rem;
+  color: #555;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+  flex-grow: 1; /* Allows description to take available vertical space */
+}
+ 
+.event-details p {
+  font-size: 0.9rem;
+  color: #444;
+  margin-bottom: 0.5rem;
+}
+ 
+.view-details-btn {
+  background-color: #af06b5bc; /* Green color for action button */
+  color: #fff;
+  border: none;
+  padding: 0.75rem 1.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  width: 100%; /* Full width button */
+  margin-top: 1rem; /* Space above the button */
+}
+ 
+.view-details-btn:hover {
+  background-color: #af06b5; /* Darker green on hover */
+}
+ 
+/* Footer Styling */
+.footer {
+  text-align: center;
+  padding: 1.5rem;
+  background-color: #343a40; /* Dark background for footer */
+  color: #f4f7f9; /* Light text color */
+  margin-top: 2rem;
+}
+ 
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column; /* Stack navbar items vertically on small screens */
+    padding: 1rem;
+  }
+ 
+  .nav-links {
+    margin-top: 1rem;
+  }
+ 
+  .nav-links button {
+    margin: 0.5rem 0.5rem; /* Adjust button spacing */
+  }
+ 
+  .hero h1 {
+    font-size: 2.5rem; /* Smaller heading on small screens */
+  }
+ 
+  .hero p {
+    font-size: 1rem; /* Smaller paragraph text */
+  }
+ 
+  .about-us,
+  .upcoming-events {
+    padding: 1.5rem; /* Reduce padding for sections */
+  }
+ 
+  .event-cards-container {
+    grid-template-columns: 1fr; /* Stack cards in a single column on small screens */
+  }
+}
+ 
+ 

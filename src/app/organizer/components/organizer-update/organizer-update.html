@@ -1,0 +1,19 @@
+<div class="update-container">
+    <h2>Update Organizer Profile</h2>
+    <form [formGroup]="organizerForm" (ngSubmit)="onSubmit()">
+      <label>FirstName:</label>
+      <input formControlName="firstname" type="text" />
+      
+      <label>LastName:</label>
+      <input formControlName="lastname" type="text" />
+
+      <label>Email:</label>
+      <input formControlName="email" type="email" />
+  
+      <label>Contact Number:</label>
+      <input formControlName="contactnumber" type="text" />
+  
+      <button type="submit">Save Changes</button>
+    </form>
+  </div>
+  

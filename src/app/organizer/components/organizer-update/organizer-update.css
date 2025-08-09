@@ -1,0 +1,42 @@
+.update-container {
+    max-width: 500px;
+    margin: 40px auto;
+    background-color: #fff;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+  
+  .update-container h2 {
+    margin-bottom: 1rem;
+    color: #1a237e;
+  }
+  
+  form label {
+    display: block;
+    margin-top: 1rem;
+    font-weight: bold;
+  }
+  
+  form input {
+    width: 100%;
+    padding: 0.5rem;
+    margin-top: 0.3rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+  
+  button[type="submit"] {
+    margin-top: 1.5rem;
+    padding: 0.7rem 1.2rem;
+    background-color: #af06b5;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  
+  button[type="submit"]:hover {
+    background-color: #8f059a;
+  }
+  

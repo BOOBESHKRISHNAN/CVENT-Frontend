@@ -1,0 +1,36 @@
+<!-- Fixed Navbar -->
+<header class="header">
+    <nav class="navbar">
+      <div class="navbar-left">
+        <div class="logo">CVENT</div>
+      </div>
+  
+      <div class="nav-links">
+        
+        <a routerLink="view-profile" class="super-admin-link">
+          <div class="user-icon-wrapper">
+            <i class="bi bi-person-circle"></i>
+          </div>
+          <span>Super Admin</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+  
+  <!-- Fixed Sidebar -->
+  <ul class="sidebar-nav">
+    <li><a routerLink="/user/dashboard">Home</a></li>
+    <li><a routerLink="view-admin">Events</a></li>
+    <li><a routerLink="view-organizer">My Tickets</a></li>
+    <li><a routerLink="view-locations">Feedbacks</a></li>
+    <li><a routerLink="/logout">Logout</a></li>
+  </ul>
+  
+  <!-- Scrollable Content Area -->
+  <div class="dashboard-content">
+   
+    <div class="content-area">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+  

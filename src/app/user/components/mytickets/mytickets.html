@@ -1,0 +1,14 @@
+<div class="main-content">
+  <div class="tickets-container">
+    <h2>My Booked Tickets</h2>
+
+    <div *ngIf="tickets.length === 0">No tickets found.</div>
+
+    <div *ngFor="let ticket of tickets" class="ticket-card">
+      <h3>{{ ticket.eventName }}</h3>
+      <p><strong>Date:</strong> {{ ticket.bookingDate | date:'mediumDate' }}</p>
+      <p><strong>Status:</strong> {{ ticket.status }}</p>
+    </div>
+  </div>
+</div>
+

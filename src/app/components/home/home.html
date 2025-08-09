@@ -1,0 +1,71 @@
+<!-- src/app/home/home.html -->
+<header class="header">
+    <nav class="navbar">
+      <div class="logo">CVENT</div>
+      <div class="nav-links">
+        <button (click)="navigateToLogin()">Login</button>
+        <button (click)="navigateToRegister()">Register</button>
+      </div>
+    </nav>
+  </header>
+   
+  <main class="main-content">
+    <div class="hero">
+      <h1>Your Next Event Starts Here</h1>
+      <p>
+        From small gatherings to large-scale conferences, our platform helps you
+        plan, manage, and execute flawless events with ease.
+      </p>
+    </div>
+   
+    <section class="upcoming-events">
+      <h2>Upcoming Events</h2>
+   
+      <div *ngIf="isLoading" class="loading-message">Loading upcoming events...</div>
+      <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+      <div *ngIf="!isLoading && !errorMessage && events.length === 0" class="no-events-message">
+        No upcoming events found at the moment. Check back later!
+      </div>
+   
+      <div class="event-cards-container">
+        <div *ngFor="let event of events" class="event-card">
+          <h3>{{ event.title }}</h3>
+          <p class="event-description">{{ event.description || 'No description available.' }}</p>
+          <div class="event-details">
+            <p><strong>Starts:</strong> {{ formatDate(event.startDate) }}</p>
+            <p><strong>Ends:</strong> {{ formatDate(event.endDate) }}</p>
+            <p>
+              <strong>Price:</strong> {{ event.ticketPrice | currency:'USD':'symbol':'1.2-2' }}
+            </p>
+            <p><strong>Organizer:</strong> {{ event.organizerName }}</p>
+            <p><strong>Location:</strong> {{ event.location.name || 'N/A' }}</p>
+          </div>
+          <!-- UPDATED: Call onViewDetailsClick() method -->
+          <button class="view-details-btn" (click)="onViewDetailsClick()">View Details</button>
+        </div>
+      </div>
+    </section>
+   
+    <section class="about-us">
+      <h2>About Us</h2>
+      <p>
+        At CVENT, we believe in making event planning simple and
+        stress-free. Our mission is to provide you with the tools you need to
+        create memorable experiences. We've built a powerful, intuitive platform
+        that handles everything from attendee registration and ticketing to
+        communication and real-time analytics. With us, you can focus on what
+        truly matters—your event.
+      </p>
+      <p>
+        Join thousands of event organizers who trust us to bring their visions to
+        life. Whether you're a seasoned professional or planning your first event,
+        our platform is designed to support you every step of the way.
+      </p>
+    </section>
+  </main>
+   
+  <footer class="footer">
+    <p>&copy; 2025 Event Management. All rights reserved.</p>
+  </footer>
+   
+   

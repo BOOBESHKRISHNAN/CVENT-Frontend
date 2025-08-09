@@ -1,0 +1,30 @@
+<div class="profile-container" *ngIf="!loading && user">
+  <h2>Super Admin Profile</h2>
+ 
+  <div class="profile-field">
+    <label>First Name:</label>
+    <span>{{ user.firstName }}</span>
+  </div>
+ 
+  <div class="profile-field">
+    <label>Last Name:</label>
+    <span>{{ user.lastName }}</span>
+  </div>
+ 
+  <div class="profile-field">
+    <label>Email:</label>
+    <span>{{ user.email }}</span>
+  </div>
+
+  <button class="update-button">Update</button>
+</div>
+ 
+<div *ngIf="loading" class="profile-container">
+  <h2>Loading profile...</h2>
+</div>
+ 
+<div *ngIf="errorMessage" class="profile-container">
+  <h2>{{ errorMessage }}</h2>
+</div>
+ 
+ 

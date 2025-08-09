@@ -1,0 +1,145 @@
+<!-- 
+<div class="layout">
+  <div class="main-content">
+    <div class="content-wrapper">
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+      <h2>Register Admin</h2>
+
+      <div>
+        <label>First Name</label>
+        <input formControlName="firstName" />
+        <div *ngIf="submitted && registerForm.controls.firstName.errors">
+          <small>First name is required</small>
+        </div>
+      </div>
+
+      <div>
+        <label>Last Name</label>
+        <input formControlName="lastName" />
+        <div *ngIf="submitted && registerForm.controls.lastName.errors">
+          <small>Last name is required</small>
+        </div>
+      </div>
+
+      <div>
+        <label>Contact Number</label>
+        <input formControlName="contactNumber" />
+        <div *ngIf="submitted && registerForm.controls.contactNumber.errors">
+          <small>Valid 10-digit contact number required</small>
+        </div>
+      </div>
+
+      <div>
+        <label>Email</label>
+        <input formControlName="email" />
+        <div *ngIf="submitted && registerForm.controls.email.errors">
+          <small>Valid email is required</small>
+        </div>
+      </div>
+
+      <div>
+        <label>Location</label>
+        <input formControlName="location" />
+        <div *ngIf="submitted && registerForm.controls.location.errors">
+          <small>Location is required</small>
+        </div>
+      </div>
+
+      <div>
+        <label>Password</label>
+        <input type="password" formControlName="password" />
+        <div *ngIf="submitted && registerForm.controls.password.errors">
+          <small>Password must be at least 6 characters</small>
+        </div>
+      </div>
+
+      <div>
+        <label>Confirm Password</label>
+        <input type="password" formControlName="confirmpassword" />
+        <div *ngIf="submitted && registerForm.errors?.mismatch">
+          <small>Passwords do not match</small>
+        </div>
+      </div>
+
+      <button type="submit">Register</button>
+      <div *ngIf="submitted && registerForm.invalid" class="error">
+        Please correct the highlighted fields.
+      </div>
+    </form>
+    </div>
+
+  </div>
+  
+</div>
+
+ -->
+ <div class="layout">
+  <div class="main-content">
+    <div class="content-wrapper">
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+        <h2>Register Admin</h2>
+
+        <div>
+          <label>First Name</label>
+          <input formControlName="firstName" />
+          <div *ngIf="submitted && registerForm.controls['firstName'].errors">
+            <small>First name is required</small>
+          </div>
+        </div>
+
+        <div>
+          <label>Last Name</label>
+          <input formControlName="lastName" />
+          <div *ngIf="submitted && registerForm.controls['lastName'].errors">
+            <small>Last name is required</small>
+          </div>
+        </div>
+
+        <div>
+          <label>Contact Number</label>
+          <input formControlName="contactNumber" />
+          <div *ngIf="submitted && registerForm.controls['contactNumber'].errors">
+            <small>Valid 10-digit contact number required</small>
+          </div>
+        </div>
+
+        <div>
+          <label>Email</label>
+          <input formControlName="email" />
+          <div *ngIf="submitted && registerForm.controls['email'].errors">
+            <small>Valid email is required</small>
+          </div>
+        </div>
+
+        <div>
+          <label>Location</label>
+          <input formControlName="location" />
+          <div *ngIf="submitted && registerForm.controls['location'].errors">
+            <small>Location is required</small>
+          </div>
+        </div>
+
+        <div>
+          <label>Password</label>
+          <input type="password" formControlName="password" />
+          <div *ngIf="submitted && registerForm.controls['password'].errors">
+            <small>Password must be at least 6 characters</small>
+          </div>
+        </div>
+
+        <div>
+          <label>Confirm Password</label>
+          <input type="password" formControlName="confirmpassword" />
+          <div *ngIf="submitted && registerForm.errors?.['mismatch']">
+            <small>Passwords do not match</small>
+          </div>
+        </div>
+
+        <button type="submit">Register</button>
+        <div *ngIf="submitted && registerForm.invalid" class="error">
+          Please correct the highlighted fields.
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

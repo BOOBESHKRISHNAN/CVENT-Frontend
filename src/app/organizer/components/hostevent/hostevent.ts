@@ -1,0 +1,65 @@
+import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { Hosteventservice } from '../../services/hosteventservice';
+import {Event} from '../../models/createevent';
+import { LocationService, Location } from '../../../super-admin/services/location';
+import { Router } from '@angular/router';
+
+
+
+@Component({
+  selector: 'app-hostevent',
+  standalone: true,
+  imports: [CommonModule, FormsModule, ReactiveFormsModule, ],
+  templateUrl: './hostevent.html',
+  styleUrl: './hostevent.css'
+})
+export class Hostevent implements OnInit{
+  event: Event = {
+    title: '',
+    description: '',
+    startDate: '',
+    endDate: '',
+    locationId: 0,
+    ticketPrice: 0
+  };
+ 
+  locations: Location[] = [];
+  successMessage = '';
+ 
+  constructor(
+    private eventService: Hosteventservice,
+    private locationService: LocationService,
+    private router: Router
+  ) {}
+ 
+  ngOnInit(): void {
+    this.locationService.getLocations().subscribe(data => {
+      this.locations = data;
+    });
+  }
+
+  submitEvent(): void {
+    this.eventService.createEvent(this.event).subscribe({
+      next: () => {
+        this.successMessage = 'Event hosted successfully!';
+        this.event = {
+          title: '',
+          description: '',
+          startDate: '',
+          endDate: '',
+          locationId: 0,
+          ticketPrice: 0
+        };
+        alert(this.successMessage); 
+        this.router.navigate(['/organizer-dashboard']);
+      },
+      
+      error: (err) => {
+        console.error('Error hosting event:', err);
+        this.successMessage = 'Failed to host event. Please try again.';
+      }
+    });
+  }
+}

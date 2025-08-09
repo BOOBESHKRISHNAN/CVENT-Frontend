@@ -1,0 +1,142 @@
+/* Main content area beside sidebar and below navbar */
+.main-content {
+  margin-left: 220px; /* width of sidebar */
+  margin-top: 80px;   /* height of navbar */
+  padding: 30px;
+  box-sizing: border-box;
+  min-height: calc(100vh - 80px);
+  background-color: #f5f7fa;
+}
+
+/* Ticket confirmation container */
+.confirmation-container {
+  max-width: 600px;
+  margin: auto;
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+.confirmation-container h2 {
+  text-align: center;
+  color: #1a237e;
+  margin-bottom: 20px;
+}
+
+.event-details p {
+  font-size: 16px;
+  margin: 8px 0;
+  color: #333;
+}
+
+.event-details h3 {
+  margin-bottom: 15px;
+  color: #af06b5;
+}
+
+/* Button group */
+.button-group {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 25px;
+}
+
+.cancel-btn,
+.pay-btn,
+.confirm-btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.cancel-btn {
+  background-color: #e53935;
+  color: white;
+}
+
+.cancel-btn:hover {
+  background-color: #c62828;
+}
+
+.pay-btn {
+  background-color: #43a047;
+  color: white;
+}
+
+.pay-btn:hover {
+  background-color: #388e3c;
+}
+
+.confirm-btn {
+  background-color: #1976d2;
+  color: white;
+}
+
+.confirm-btn:hover {
+  background-color: #1565c0;
+}
+
+/* Status message */
+.status-message {
+  margin-top: 20px;
+  text-align: center;
+  font-weight: bold;
+  color: #2e7d32;
+  font-size: 16px;
+}
+
+/* Modal styling */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 220px; /* offset for sidebar */
+  width: calc(100% - 220px);
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1001;
+}
+
+.modal-box {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  text-align: center;
+  width: 320px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.modal-box h3 {
+  margin-bottom: 10px;
+  color: #1a237e;
+}
+
+.modal-box p {
+  margin-bottom: 20px;
+  font-size: 15px;
+  color: #444;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: space-around;
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

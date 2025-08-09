@@ -1,0 +1,111 @@
+form h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #95069a;
+}
+
+.layout {
+  display: flex;
+  margin-top: 60px;
+  height: calc(100vh - 60px);
+  overflow: hidden;
+}
+
+.main-content {
+  margin-left: 220px;
+  padding: 40px;
+  overflow-y: auto;
+  flex-grow: 1;
+  background-color: #f5f7fa;
+  scrollbar-width: none;
+}
+
+form {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  background-color: #f4f6f8;
+  border-left: 4px solid #af06b593;
+  box-shadow: 5px 2px 2px 2px rgba(0, 0, 0, 0.1); 
+  font-family: 'Segoe UI', Roboto, sans-serif;
+}
+
+form > div {
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #333;
+}
+
+input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease-in-out;
+}
+
+input:focus {
+  outline: none;
+  border-color: #0078d4;
+}
+
+small {
+  color: #e53935;
+  font-size: 12px;
+  margin-top: 4px;
+  display: block;
+}
+
+button[type="submit"] {
+  width: 100%;
+  padding: 14px;
+  background-color: #af06b5bc;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button[type="submit"]:hover {
+  background-color: #af06b5;
+}
+
+.error {
+  margin-top: 20px;
+  color: #e53935;
+  font-size: 14px;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .main-content {
+    margin-left: 0;
+  }
+
+  ::ng-deep app-sidebar {
+    display: none;
+  }
+
+  form {
+    padding: 20px;
+    margin: 20px;
+  }
+
+  button[type="submit"] {
+    font-size: 15px;
+  }
+}

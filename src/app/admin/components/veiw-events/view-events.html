@@ -1,0 +1,26 @@
+<div class="layout">
+
+  <div class="main-content">
+    <div class="events-container">
+      <h2>Upcoming Events</h2>
+
+      <div *ngIf="loading">Loading events...</div>
+
+      <div *ngIf="!loading && events.length === 0">
+        No events available at the moment.
+      </div>
+
+      <div *ngIf="!loading && events.length > 0" class="event-list">
+        <div class="event-card" *ngFor="let event of events">
+          <div class="event-header">
+            <h3>{{ event.title }}</h3>
+            <button class="edit-button" (click)="editEvent(event)">Edit</button>
+          </div>
+          <p><strong>Starts:</strong> {{ event.startDate | date: 'longDate' }}</p>
+          <p><strong>Location:</strong> {{ event.location.name }}</p>
+          <p><strong>Organizer Name:</strong> {{ event.organizerName }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

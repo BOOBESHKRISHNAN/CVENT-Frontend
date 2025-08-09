@@ -1,0 +1,60 @@
+<div class="layout">
+  <div class="main-content">
+    <form [formGroup]="locationForm" (ngSubmit)="onSubmit()" class="edit-container">
+      <h2>Edit Location</h2>
+
+      <div>
+        <label>Name</label>
+        <input formControlName="name" />
+        <div *ngIf="submitted && locationForm.controls['name'].errors">
+          <small>Name is required</small>
+        </div>
+      </div>
+
+      <div>
+        <label>Address</label>
+        <input formControlName="address" />
+        <div *ngIf="submitted && locationForm.controls['address'].errors">
+          <small>Address is required</small>
+        </div>
+      </div>
+
+      <div>
+        <label>City</label>
+        <input formControlName="city" />
+        <div *ngIf="submitted && locationForm.controls['city'].errors">
+          <small>City is required</small>
+        </div>
+      </div>
+
+      <div>
+        <label>State</label>
+        <input formControlName="state" />
+        <div *ngIf="submitted && locationForm.controls['state'].errors">
+          <small>State is required</small>
+        </div>
+      </div>
+
+      <div>
+        <label>Zipcode</label>
+        <input formControlName="zipCode" />
+        <div *ngIf="submitted && locationForm.controls['zipCode'].errors">
+          <small>Valid Zipcode required</small>
+        </div>
+      </div>
+
+      <div>
+        <label>Venue Fee</label>
+        <input formControlName="venueFee" type="number" />
+        <div *ngIf="submitted && locationForm.controls['venueFee'].errors">
+          <small>Valid fee required</small>
+        </div>
+      </div>
+
+      <button type="submit">Update Location</button>
+      <div *ngIf="submitted && locationForm.invalid" class="error">
+        Please correct the highlighted fields.
+      </div>
+    </form>
+  </div>
+</div>
