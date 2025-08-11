@@ -5,15 +5,16 @@ import { Hosteventservice } from '../../services/hosteventservice';
 import {Event} from '../../models/createevent';
 import { LocationService, Location } from '../../../super-admin/services/location';
 import { Router } from '@angular/router';
+import { RouterModule } from '@angular/router';
 
 
 
 @Component({
   selector: 'app-hostevent',
   standalone: true,
-  imports: [CommonModule, FormsModule, ReactiveFormsModule, ],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule,RouterModule ],
   templateUrl: './hostevent.html',
-  styleUrl: './hostevent.css'
+  styleUrls: ['./hostevent.css']
 })
 export class Hostevent implements OnInit{
   event: Event = {
@@ -44,6 +45,8 @@ export class Hostevent implements OnInit{
     this.eventService.createEvent(this.event).subscribe({
       next: () => {
         this.successMessage = 'Event hosted successfully!';
+        alert(this.successMessage);
+      
         this.event = {
           title: '',
           description: '',
@@ -52,8 +55,14 @@ export class Hostevent implements OnInit{
           locationId: 0,
           ticketPrice: 0
         };
-        alert(this.successMessage); 
-        this.router.navigate(['/organizer-dashboard']);
+        this.successMessage = 'Event hosted successfully!';
+         alert(this.successMessage);
+         this.router.navigate(['/organizer-dashboard']);
+
+      // setTimeout(() => {
+      //   this.router.navigate(['/organizer-dashboard']);
+      // }, 500); // 1 second delay
+
       },
       
       error: (err) => {

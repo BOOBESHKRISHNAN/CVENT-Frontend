@@ -7,7 +7,11 @@
         <div class="location-card" *ngFor="let loc of locations">
           <div class="event-header">
             <h2>{{ loc.name }}</h2>
-            <button class="edit-button" (click)="editLocation(loc)">Edit</button>
+            <!-- <button class="edit-button" (click)="editLocation(loc)">Edit</button> -->
+            <div class="event-actions">
+              <button class="edit-button" (click)="editLocation(loc)">Edit</button>
+              <button class="delete-btn" (click)="deleteLocation(+loc.id)">Delete</button>
+  </div>
           </div>
 
           <p>
@@ -32,6 +36,7 @@
                 <strong>Organizer:</strong> {{ event.organizerName }}
               </p>
             </div>
+            
           </div>
 
           <ng-template #noEvents>

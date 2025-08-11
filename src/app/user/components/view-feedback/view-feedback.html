@@ -1,0 +1,27 @@
+ 
+<div class="main-content">
+  <div class="feedback-wrapper">
+    <div class="feedback-container">
+      <h2>Your Feedback</h2>
+ 
+      <div *ngIf="isLoading">
+        <p>Loading feedback...</p>
+      </div>
+ 
+      <div *ngIf="message && !isLoading" [ngClass]="{'error-box': isError}">
+        {{ message }}
+      </div>
+ 
+      <div *ngIf="feedback && !isLoading">
+        <p><strong>Ticket ID:</strong> {{ feedback.ticketID }}</p>
+        <p><strong>Rating:</strong> {{ feedback.rating }}</p>
+        <p><strong>Comments:</strong></p>
+        <p class="feedback-text">{{ feedback.comments }}</p>
+       
+ 
+      </div>
+    </div>
+  </div>
+</div>
+ 
+ 

@@ -16,7 +16,11 @@
         <div class="event-card" *ngFor="let event of events">
           <div class="event-header">
             <h3>{{ event.title }}</h3>
-            <button class="edit-button" (click)="editEvent(event)">Edit</button>
+            <!-- <button class="edit-button" (click)="editEvent(event)">Edit</button> -->
+            <div class="event-actions">
+              <button class="edit-button" (click)="editEvent(event)">Edit</button>
+              <button class="delete-btn" (click)="deleteEvent(event.id)">Delete</button>
+  </div>
           </div>
           <p><strong>Starts:</strong> {{ event.startDate | date: 'longDate' }}</p>
           <p><strong>Location:</strong> {{ event.location.name }}</p>

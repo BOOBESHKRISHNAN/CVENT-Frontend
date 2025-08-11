@@ -1,37 +1,53 @@
 import { Component, OnInit } from '@angular/core';
-import { RouterModule } from '@angular/router';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { Viewprofileservice } from '../../services/viewprofileservice';
-import { orgviewprofile } from '../../models/orgviewprofile';
-
-
 
 @Component({
   selector: 'app-view-profile',
-  imports: [RouterModule, CommonModule],
+  standalone: true,
+  imports: [CommonModule],
   templateUrl: './view-profile.html',
-  styleUrl: './view-profile.css'
+  styleUrls: ['./view-profile.css']
 })
-export class UserViewProfile  implements OnInit {
-  user: orgviewprofile | null = null;
+export class ViewProfile implements OnInit {
+  user: any = {};
+  loading = true;
+  errorMessage = '';
 
-  constructor(private userService: Viewprofileservice) {}
+  constructor(private http: HttpClient, private router: Router) {}
 
   ngOnInit(): void {
+    const token = localStorage.getItem('authToken');
+    const userId = localStorage.getItem('userId');
+
+    if (!token || !userId) {
+      console.error('Missing auth token or user ID');
+      this.router.navigate(['/login']);
+      return;
+    }
+
+    const headers = new HttpHeaders({
+      Authorization: `Bearer ${token}`
+    });
+
+    this.http.get(`https://localhost:7254/api/User/${userId}`, { headers }).subscribe({
+      next: (data: any) => {
+        this.user = data;
+        this.loading = false;
+      },
+      error: err => {
+        console.error('Error fetching user profile:', err);
+        this.errorMessage = 'Failed to load profile. Please try again.';
+        this.loading = false;
+      }
+    });
+  }
+
+  navigateToEdit(): void {
     const userId = localStorage.getItem('userId');
     if (userId) {
-      this.userService.getUserById(+userId).subscribe({
-        next: (data) => {
-          this.user = {
-            firstName: data.firstName,
-            lastName: data.lastName,
-            email: data.email
-          };
-        },
-        error: (err) => {
-          console.error('Failed to fetch user profile:', err);
-        }
-      });
+      this.router.navigate(['organizer-dashboard/edit-profile', userId]);
     }
   }
 }

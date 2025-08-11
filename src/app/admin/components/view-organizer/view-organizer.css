@@ -3,13 +3,12 @@
   display: flex;
   margin-top: 60px;
   height: calc(100vh - 60px);
-  overflow: hidden;
 }
 
 .main-content {
   margin-left: 220px;
+ 
   padding: 40px;
-  overflow-y: auto;
   flex-grow: 1;
   background-color: #f5f7fa;
   scrollbar-width: none;

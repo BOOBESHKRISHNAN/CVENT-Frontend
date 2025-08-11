@@ -25,4 +25,11 @@ getAllEvents(): Observable<any[]> {
 
   return this.http.get<any>(this.apiUrl, { headers });
 }
+
+deleteEventById(id: number): Observable<any> {
+  const token = localStorage.getItem('authToken');
+  const headers = new HttpHeaders({ Authorization: `Bearer ${token}` });
+ 
+  return this.http.delete(`https://localhost:7254/api/Event/${id}`, { headers });
+}
 }

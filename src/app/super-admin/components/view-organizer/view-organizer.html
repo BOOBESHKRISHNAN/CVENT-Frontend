@@ -12,7 +12,7 @@
         <div class="event-card" *ngFor="let user of organizers">
           <div class="event-header">
             <h3>{{ user.firstName }} {{ user.lastName }}</h3>
-            <button class="edit-button" (click)="editOrganizer(user)">Edit</button>
+            <!-- <button class="edit-button" (click)="editOrganizer(user)">Edit</button> -->
           </div>
           <p><strong>ID:</strong> {{ user.id }}</p>
           <p><strong>Email:</strong> {{ user.email }}</p>

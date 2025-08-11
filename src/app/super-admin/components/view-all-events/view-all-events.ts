@@ -1,58 +1,20 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
-import { EventService } from '../../services/event.service';
-import { AppEvent, EventDTO } from '../../models/event.model';
+import { AppEvent, EventDTO } from '../../../super-admin/models/event.model';
+// import { EditEventService } from '../../services/event.service';
+import { Router, RouterModule } from '@angular/router';
+import { EditEventService } from '../../services/edit-event';
+// import { EventService } from '../../services/event.service';
+// import { AppEvent, EventDTO} from '../../../super-admin/models/event.model';
+
 
 @Component({
   selector: 'app-events',
   standalone: true,
-  imports: [CommonModule, DatePipe, ],
+  imports: [CommonModule, DatePipe,RouterModule ],
   templateUrl:  './view-all-events.html',
   styleUrls: ['./view-all-events.css']
 })
-// export class ViewAllEvents implements OnInit {
-//   events: AppEvent[] = [];
-//   loading = true;
-
-//   constructor(private eventService: EventService) {}
-
-//   ngOnInit(): void {
-//     this.fetchEvents();
-//   }
-
-//   /** Fetch and transform event data */
-//   fetchEvents(): void {
-//     this.eventService.getAllEvents().subscribe({
-//       next: (data: EventDTO[]) => {
-//         this.events = data.map(dto => ({
-//           id: Number(dto.id),
-//           title: dto.title,
-//           description: dto.description,
-//           startDate: dto.startDate,
-//           endDate: dto.endDate,
-//           locationId: Number(dto.locationId),
-//           ticketPrice: dto.ticketPrice,
-//           organizerName: dto.organizerName,
-//           location: { name: dto.location.name }
-//         }));
-//         this.loading = false;
-//         console.log('Loaded events:', this.events);
-//       },
-//       error: (err: any) => {
-//         console.error('Error fetching events:', err);
-//         this.loading = false;
-//       }
-//     });
-//   }
-  
-
-
-//   editEvent(event: AppEvent): void {
-//     console.log('Edit clicked for event:', event);
-    
-//   }
-// }
-
 
 export class ViewAllEvents implements OnInit {
   events: AppEvent[] = [];
@@ -60,7 +22,8 @@ export class ViewAllEvents implements OnInit {
   completedEvents: AppEvent[] = [];
   loading = true;
 
-  constructor(private eventService: EventService) {}
+
+  constructor(private eventService: EditEventService ,private router: Router) {}
 
   ngOnInit(): void {
     this.fetchEvents();
@@ -94,7 +57,25 @@ export class ViewAllEvents implements OnInit {
       }
     });
   }
-  
+  editEvent(event: AppEvent): void {
+    console.log('Edit clicked for event:', event);
+    this.router.navigate(['/admin-dashboard/admin/event/edit', event.id]);
+  }
+
+  deleteEvent(id: number): void {
+    if (confirm('Are you sure you want to delete this event?')) {
+      this.eventService.deleteEventById(id).subscribe({
+        next: () => {
+          alert('Event deleted successfully!');
+          this.fetchEvents(); // Refresh list
+        },
+        error: (err: any) => {
+          console.error('Failed to delete event:', err);
+          alert('Failed to delete event.');
+        }
+      });
+    }
+  }
 
   
 }

@@ -42,6 +42,13 @@ updateLocation(id: number, data: Location): Observable<Location> {
   return this.http.put<Location>(`${this.apiUrl}/${id}`, data, { headers });
 }
 
+deleteLocation(id: number): Observable<any> {
+  const token = localStorage.getItem('authToken');
+  const headers = new HttpHeaders({ Authorization: `Bearer ${token}` });
+ 
+  return this.http.delete(`https://localhost:7254/api/Location/${id}`, { headers });
+}
+
 private getAuthHeaders(): HttpHeaders {
   const token = localStorage.getItem('authToken'); // or sessionStorage
   return new HttpHeaders({

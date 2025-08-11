@@ -18,6 +18,11 @@ export class OrgViewEvents implements OnInit {
   constructor(private router: Router, private eventService: Orgvieweventsservice) {}
 
   ngOnInit(): void {
+    this.fetchEvents();
+  }
+
+  
+  fetchEvents(): void {
     this.eventService.getAllEvents().subscribe({
       next: (data: EventDTO[]) => {
         
@@ -45,5 +50,19 @@ export class OrgViewEvents implements OnInit {
     console.log('Edit clicked for event:', event);
     this.router.navigate(['/organizer-dashboard/organizer/event/edit', event.id]);
 
+  }
+  deleteEvent(id: number): void {
+    if (confirm('Are you sure you want to delete this event?')) {
+      this.eventService.deleteEventById(id).subscribe({
+        next: () => {
+          alert('Event deleted successfully!');
+          this.fetchEvents(); // Refresh list
+        },
+        error: (err) => {
+          console.error('Failed to delete event:', err);
+          alert('Failed to delete event.');
+        }
+      });
+    }
   }
 }

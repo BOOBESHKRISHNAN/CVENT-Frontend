@@ -8,6 +8,10 @@
       <h3>{{ ticket.eventName }}</h3>
       <p><strong>Date:</strong> {{ ticket.bookingDate | date:'mediumDate' }}</p>
       <p><strong>Status:</strong> {{ ticket.status }}</p>
+      <div class="event-actions">
+        <button (click)="giveFeedback(+ticket.ticketID)" class="edit-button">Give Feedback</button>
+      <button (click)="viewFeedback(+ticket.ticketID)" class="delete-btn">View Feedback</button>
+</div>
     </div>
   </div>
 </div>

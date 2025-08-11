@@ -45,4 +45,22 @@ export class ViewLocations implements OnInit {
 
     this.router.navigate(['/super-admin-dashboard/location/edit', loc.id]);
   }
+
+  deleteLocation(id: number): void {
+    if (confirm('Are you sure you want to delete this event?')) {
+      this.locationService.deleteLocation(id).subscribe({
+        next: () => {
+          alert('Event deleted successfully!');
+          this.loadEvents(); // Refresh list
+        },
+        error: (err) => {
+          console.error('Failed to delete event:', err);
+          alert('Failed to delete event.');
+        }
+      });
+    }
+  }
+  loadEvents() {
+    throw new Error('Method not implemented.');
+  }
 }

@@ -42,8 +42,26 @@ export class ViewLocations implements OnInit { // ✅ Renamed for clarity
       alert('You can’t edit this location because there is an event registered.');
       return;
     }
+
+    
+    
     console.log('Edit clicked for location:', loc);
     this.router.navigate(['/admin-dashboard/admin/location/edit', loc.id]);
+  }
+  deleteLocation(id: number,): void {
+
+    if (confirm('Are you sure you want to delete this event?')) {
+      this.locationService.deleteLocation(id).subscribe({
+        next: () => {
+          alert('Event deleted successfully!');
+          this.fetchLocations(); // Refresh list
+        },
+        error: (err) => {
+          console.error('Failed to delete event:', err);
+          alert('Failed to delete event.');
+        }
+      });
+    }
   }
   
 }

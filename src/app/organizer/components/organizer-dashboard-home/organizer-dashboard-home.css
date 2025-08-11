@@ -92,5 +92,51 @@
     margin: 0.5rem 0 0;
     color: #333;
   }
-  
-  
+
+  .content-block {
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+  .tip-card-container {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+}
+
+.tip-card {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    background-color: #fffaf0;
+    border-left: 5px solid #ffc107;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    width: 100%;
+}
+
+.tip-icon {
+    font-size: 2.5rem;
+    color: #ffc107;
+    flex-shrink: 0;
+}
+
+.tip-card p {
+    margin: 0;
+    font-style: italic;
+}
+  .footer {
+    flex-shrink: 0;
+    width: 100%;
+    padding: 1.5rem;
+    background-color: #31465b;
+    color: #f4f7f9;
+    text-align: center;
+    box-sizing: border-box;
+    margin-left: 150px;
+
+  }

@@ -1,0 +1,30 @@
+<div class="profile-container" *ngIf="!loading && user">
+  <h2>Edit Admin Profile</h2>
+
+  <form (ngSubmit)="updateProfile()">
+    <div class="profile-field">
+      <label for="firstName">First Name:</label>
+      <input id="firstName" [(ngModel)]="user.firstName" name="firstName" required />
+    </div>
+
+    <div class="profile-field">
+      <label for="lastName">Last Name:</label>
+      <input id="lastName" [(ngModel)]="user.lastName" name="lastName" required />
+    </div>
+
+    <div class="profile-field">
+      <label for="email">Email:</label>
+      <input id="email" [(ngModel)]="user.email" name="email" required type="email" />
+    </div>
+
+    <button type="submit" class="update-button">Save Changes</button>
+  </form>
+</div>
+
+<div *ngIf="loading" class="profile-container">
+  <h2>Loading profile...</h2>
+</div>
+
+<div *ngIf="errorMessage" class="profile-container">
+  <h2>{{ errorMessage }}</h2>
+</div>

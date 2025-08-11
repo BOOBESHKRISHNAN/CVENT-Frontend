@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ViewLocations } from './view-locations';
+import { OrgViewLocations } from './view-locations';
 
-describe('ViewLocations', () => {
-  let component: ViewLocations;
-  let fixture: ComponentFixture<ViewLocations>;
+describe('OrgViewLocations', () => {
+  let component: OrgViewLocations;
+  let fixture: ComponentFixture<OrgViewLocations>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ViewLocations]
+      imports: [OrgViewLocations]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(ViewLocations);
+    fixture = TestBed.createComponent(OrgViewLocations);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

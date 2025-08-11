@@ -1,13 +1,13 @@
 import { Component, OnInit } from '@angular/core';
-import { RouterModule } from '@angular/router';
-import { MyticketService } from '../../services/mytickets';
-import { Ticket } from '../../models/Ticket';
+import { Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import { Ticket } from '../../models/Ticket';
+import { MyticketService } from '../../services/mytickets';
 
 @Component({
   selector: 'app-mytickets',
   standalone:true,
-  imports: [RouterModule, CommonModule,],
+  imports: [RouterModule, CommonModule],
   templateUrl: './mytickets.html',
   styleUrls: ['./mytickets.css']
 })
@@ -15,8 +15,9 @@ import { CommonModule } from '@angular/common';
   export class Mytickets implements OnInit {
   tickets: Ticket[] = [];
   userId = '1'; 
+  
 
-  constructor(private ticketService: MyticketService) {}
+  constructor(private ticketService: MyticketService,private router: Router) {}
 
   ngOnInit() {
   this.ticketService.getUserTickets(this.userId).subscribe({
@@ -32,6 +33,14 @@ import { CommonModule } from '@angular/common';
   });
   
 }
+giveFeedback(ticketID: number): void {
+  this.router.navigate(['user/dashboard/feedbacks'], { queryParams: { ticketID } });
+}
+
+viewFeedback(ticketID: number): void {
+  this.router.navigate(['user/dashboard/view-feedbacks'], { queryParams: { ticketID } });
+}
+
 
   }
 

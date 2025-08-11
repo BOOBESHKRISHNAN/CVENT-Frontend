@@ -1,12 +1,15 @@
+
 import { Component, OnInit } from '@angular/core';
 import { EventService } from '../../services/event';
 import { CommonModule } from '@angular/common';
 import { Event } from '../../models/Event';
-import { Bookticket } from '../../services/bookticket';
+// import { Bookticket } from '../../services/bookticket';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { BookingConfirm } from '../../services/booking-confirm';
-
+import { Bookticket } from '../../services/bookticket';
+// import { BookingConfirm } from '../../services/booking-confirm';
+ 
 @Component({
   selector: 'app-event-card',
   standalone: true,
@@ -16,18 +19,18 @@ import { BookingConfirm } from '../../services/booking-confirm';
 })
 export class EventCard implements OnInit {
   events: Event[] = [];
-
+ 
   loading = true;
   expandedEventId: number | null = null;
-
-
+ 
+ 
    bookingEventId: number | null = null;
   ticketCount: number = 1;
   bookingSuccess: boolean = false;
-  
+  //const headers = new HttpHeaders().set('Authorization', 'Bearer your-token-here');
   constructor(private eventService: EventService, private ticketService: Bookticket, private router: Router,
   private bookingConfirm: BookingConfirm) {}
-
+ 
   ngOnInit(): void {
     this.eventService.getAllEvents().subscribe({
       next: (data: Event[]) => {
@@ -51,7 +54,7 @@ export class EventCard implements OnInit {
       }
     });
   }
-
+ 
   toggleEventDetails(eventId: number): void {
     this.expandedEventId = this.expandedEventId === eventId ? null : eventId;
   }
@@ -65,23 +68,30 @@ export class EventCard implements OnInit {
     eventID: eventId,
     numberOfTickets: this.ticketCount
   };
-
+ 
   const selectedEvent = this.events.find(e => e.id === eventId);
-
+ 
   this.ticketService.bookTicket(payload).subscribe({
     next: (res) => {
       this.bookingSuccess = true;
       console.log('Ticket booked successfully', res);
-
-      // ✅ Store booking data
+ 
+      //  Store booking data
       this.bookingConfirm.setBooking({
         ticketCount: this.ticketCount,
         eventDetails: selectedEvent,
         ticketID: res.ticketID
       });
+ 
+      //  Navigate to confirmation page
+      this.router.navigate(['/user/dashboard/user/tickets', eventId],{
+        queryParams: {
+          ticketCount: this.ticketCount,
+          ticketID: res.ticketID
+        }
+      });
 
-      // ✅ Navigate to confirmation page
-      this.router.navigate(['user/ticket', eventId]);
+
     },
     error: (err) => {
       console.error('Booking failed:', err);
@@ -89,4 +99,6 @@ export class EventCard implements OnInit {
   });
 }
 }
-
+ 
+ 
+ 

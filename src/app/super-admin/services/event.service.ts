@@ -7,6 +7,12 @@ import { EventDTO } from '../models/event.model';
   providedIn: 'root'
 })
 export class EventService {
+  deleteEventById(id: number) {
+    throw new Error('Method not implemented.');
+  }
+  deleteEvent(id: number) {
+    throw new Error('Method not implemented.');
+  }
   updateEvent(eventId: number, payload: any) {
     throw new Error('Method not implemented.');
   }
@@ -21,4 +27,5 @@ export class EventService {
     const token = localStorage.getItem('authToken');
     return this.http.get<EventDTO[]>(this.apiUrl);
   }
+  
 }

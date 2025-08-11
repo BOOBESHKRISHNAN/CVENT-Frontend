@@ -98,4 +98,15 @@
     font-size: 0.95rem;
     color: #555;
   }
+  .footer {
+    flex-shrink: 0;
+    width: 100%;
+    padding: 1.5rem;
+    background-color: #31465b;
+    color: #f4f7f9;
+    /* color: chartreuse; */
+    text-align: center;
+    box-sizing: border-box;
+    margin-left: 0px;
+  }
   

@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
-import { EventService } from '../../services/event.service';
+import { EditEventService } from '../../services/edit-event';
 import { AppEvent, EventDTO } from '../../models/event.model';
 import { Router } from '@angular/router';
 
@@ -14,9 +14,10 @@ import { Router } from '@angular/router';
 export class Events implements OnInit {
   events: AppEvent[] = [];
   loading = true;
+  loadEvents: any;
   
 
-  constructor(private eventService: EventService,private router: Router) {}
+  constructor(private eventService: EditEventService,private router: Router) {}
 
   ngOnInit(): void {
     this.fetchEvents();
@@ -48,9 +49,7 @@ export class Events implements OnInit {
   }
 
 
-  editEvent(event: AppEvent): void {
-      console.log('Edit clicked for event:', event);
-      this.router.navigate(['/super-admin-dashboard/events/edit', event.id]);
-  
-    }
+ 
+    
+        
 }

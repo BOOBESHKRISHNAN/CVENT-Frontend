@@ -7,11 +7,11 @@
   
       <div class="nav-links">
         
-        <a routerLink="view-profile" class="super-admin-link">
+        <a routerLink="user/view-profile" class="user-link">
           <div class="user-icon-wrapper">
             <i class="bi bi-person-circle"></i>
           </div>
-          <span>Super Admin</span>
+          <span>User</span>
         </a>
       </div>
     </nav>
@@ -20,9 +20,9 @@
   <!-- Fixed Sidebar -->
   <ul class="sidebar-nav">
     <li><a routerLink="/user/dashboard">Home</a></li>
-    <li><a routerLink="view-admin">Events</a></li>
-    <li><a routerLink="view-organizer">My Tickets</a></li>
-    <li><a routerLink="view-locations">Feedbacks</a></li>
+    <li><a routerLink="user/events">Events</a></li>
+    <li><a routerLink="user/my-tickets">My Tickets</a></li>
+    <li><a routerLink="user/feedbacks">Feedbacks</a></li>
     <li><a routerLink="/logout">Logout</a></li>
   </ul>
   
@@ -32,5 +32,6 @@
     <div class="content-area">
       <router-outlet></router-outlet>
     </div>
+
   </div>
   

@@ -49,10 +49,7 @@ export class Events implements OnInit {
   }
 
   
-  editEvent(event: AppEvent): void {
-    console.log('Edit clicked for event:', event);
-    this.router.navigate(['/admin-dashboard/admin/event/edit', event.id]);
-  }
+  
   
   
 }

@@ -2,11 +2,12 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { BookingConfirm } from '../../services/booking-confirm';
 import { CommonModule } from '@angular/common';
-
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-ticket-confirmation',
   imports:[CommonModule],
+  standalone: true,
   templateUrl: './ticket-confirmation.html',
   styleUrls: ['./ticket-confirmation.css']
 })
@@ -57,7 +58,7 @@ export class TicketConfirmation implements OnInit {
       this.eventDetails = null; // Hide ticket details
       this.bookingConfirm.clearBooking(); // Clear stored booking
        setTimeout(() => {
-        this.router.navigate(['/user/events']);
+        this.router.navigate(['user/dashboard/user/events']);
       }, 7000);
     },
     error: (err) => {

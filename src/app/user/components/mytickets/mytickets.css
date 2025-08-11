@@ -1,79 +1,4 @@
-/* Container for all tickets 
-.tickets-container {
-  max-width: 900px;
-  margin: 3rem auto;
-  padding: 2rem;
-  background-color: #f0f4f8;
-  border-radius: 16px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
-}
 
-/* Main heading 
-.tickets-container h2 {
-  text-align: center;
-  font-size: 2.5rem;
-  font-weight: 700;
-  color: #2c3e50;
-  margin-bottom: 3rem;
-  position: relative;
-  letter-spacing: 1px;
-}
-
-.tickets-container h2::after {
-  content: '';
-  display: block;
-  width: 80px;
-  height: 5px;
-  background-color: #4CAF50;
-  margin: 1rem auto 0;
-  border-radius: 3px;
-}
-
-/* Empty state message 
-.tickets-container div[ngIf] {
-  text-align: center;
-  font-size: 1.3rem;
-  color: #999;
-  margin-top: 2rem;
-}
-
-/* Individual ticket card 
-.ticket-card {
-  background-color: #ffffff;
-  border-left: 8px solid #4CAF50;
-  padding: 2rem;
-  margin-bottom: 2rem;
-  border-radius: 12px;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.ticket-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
-}
-
-/* Ticket title 
-.ticket-card h3 {
-  margin-top: 0;
-  font-size: 1.8rem;
-  color: #34495e;
-  margin-bottom: 1rem;
-}
-
-/* Ticket details 
-.ticket-card p {
-  margin: 0.75rem 0;
-  font-size: 1.1rem;
-  color: #555;
-}
-
-.ticket-card strong {
-  color: #222;
-  font-weight: 600;
-}*/
-/* Main content wrapper for tickets */
-/* Main content wrapper for tickets */
 .main-content {
   margin-left: 220px; /* width of sidebar */
   margin-top: 60px;   /* height of navbar */
@@ -161,6 +86,49 @@
   font-weight: 600;
 }
 
-
+.event-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+  align-items: center;
+}
+ 
+ 
+.edit-button {
+  background-color: #af06b5bc;
+  color: white;
+  border: none;
+  padding: 0 16px;
+  height: 36px;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+ 
+.edit-button:hover {
+  background-color: #af06b5;
+}
+ 
+.delete-btn {
+  background-color: #8d0592bc;
+  color: white;
+  border: none;
+  padding: 0 16px;
+  height: 36px;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s ease;
+}
+ 
+.delete-btn:hover {
+  background-color: #af06b5;
+}
 
 

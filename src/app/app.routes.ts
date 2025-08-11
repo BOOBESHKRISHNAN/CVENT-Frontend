@@ -104,7 +104,15 @@ export const routes: Routes = [
           import('./super-admin/components/organizer-edit/organizer-edit').then(
             m => m.EditOrganizerComponent 
           )
+      },
+      {
+        path: 'edit-profile/:id',
+        loadComponent: () =>
+          import('./super-admin/components/profile-edit/profile-edit').then(
+            m => m.EditProfile
+          )
       }
+      
       
     ]
   },
@@ -179,7 +187,14 @@ export const routes: Routes = [
           import('./admin/components/view-profile/view-profile').then(
             m => m.ViewProfile
           )
+      },{
+        path: 'edit-profile/:id',
+        loadComponent: () =>
+          import('./admin/components/profile-edit/profile-edit').then(
+            m => m.EditProfile
+          )
       }
+      
     ]
   },
 
@@ -225,7 +240,7 @@ export const routes: Routes = [
         path: 'organizer/view-profile',
         loadComponent: () =>
           import('./organizer/components/view-profile/view-profile').then(
-            m => m.UserViewProfile
+            m => m.ViewProfile
           )
       },
       {
@@ -255,7 +270,14 @@ export const routes: Routes = [
           import('./organizer/components/event-edit/event-edit').then(
             m => m.EventEdit
           )
+      },{
+        path: 'edit-profile/:id',
+        loadComponent: () =>
+          import('./organizer/components/profile-edit/profile-edit').then(
+            m => m.EditProfile
+          )
       }
+      
     ]
   },
 
@@ -276,10 +298,17 @@ export const routes: Routes = [
           )
       },
       {
+        path: 'edit-profile/:id',
+        loadComponent: () =>
+          import('./user/components/profile-edit/profile-edit').then(
+            m => m.EditProfile
+          )
+      },
+      {
         path: 'user/view-profile',
         loadComponent: () =>
           import('./user/components/view-profile/view-profile').then(
-            m => m.UserViewProfile
+            m => m.ViewProfile
           )
       },
       {
@@ -290,10 +319,16 @@ export const routes: Routes = [
           )
       },
       {
-        path: 'user/feedbacks',
+        path: 'feedbacks',
         loadComponent: () =>
           import('./user/components/feedbacks/feedbacks').then(
             m => m.Feedbacks
+          )
+      }, {
+        path: 'view-feedbacks',
+        loadComponent: () =>
+          import('./user/components/view-feedback/view-feedback').then(
+            m => m.ViewFeedback
           )
       },
       {
@@ -302,14 +337,14 @@ export const routes: Routes = [
           import('./user/components/event-card/event-card').then(
             m => m.EventCard
           )
-      },
-      {
+      },  {
         path: 'user/tickets/:eventId',
         loadComponent: () =>
           import('./user/components/ticket-confirmation/ticket-confirmation').then(
             m => m.TicketConfirmation
           )
       },
+      
     ]
   },
 

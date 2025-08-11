@@ -130,27 +130,25 @@
   text-align: center;
 }
 
-/* Scrollable Content Area */
+
 .dashboard-content {
-  /* display: flex; */
-  justify-content: center; /* Horizontal center */
-  align-items: center;     /* Vertical center */
-  margin-top: 0px; /* height of navbar */
-  margin-left: 10px; /* width of sidebar */
+  align-items: center;   
+  flex-direction: column;
+  margin-left: 20px; 
+  margin-top: 60px;   
   height: calc(100vh - 60px);
-  overflow-y: auto;
-  padding: 2rem;
   background-color: #f5f6fa;
+  overflow-y: auto;
+  overflow-x: hidden;
   
 }
 
 /* Optional: Simulated content block */
 .content-block {
-  background: #fff;
-  padding: 1rem;
-  margin-bottom: 1rem;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  flex: 1;
+ 
+  padding: 2rem;
+  box-sizing: border-box;
 }
-
 
 

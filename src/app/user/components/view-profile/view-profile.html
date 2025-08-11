@@ -1,26 +1,31 @@
-
-<div class="profile-container">
-    <h2>User Profile</h2>
-  
-    <div class="profile-field">
-      <label>Name:</label>
-      <span><!-- bind value from backend --></span>
-    </div>
-  
-    <div class="profile-field">
-      <label>Email:</label>
-      <span><!-- bind value from backend --></span>
-    </div>
-  
-    <div class="profile-field">
-      <label>Phone:</label>
-      <span><!-- bind value from backend --></span>
-    </div>
-  
-    <div class="profile-field">
-      <label>Status:</label>
-      <span><!-- bind value from backend --></span>
-    </div>
-  
-    <button class="update-button">Update</button>
+<div class="profile-container" *ngIf="!loading && user">
+  <h2>Admin Profile</h2>
+ 
+  <div class="profile-field">
+    <label>First Name:</label>
+    <span>{{ user.firstName }}</span>
   </div>
+ 
+  <div class="profile-field">
+    <label>Last Name:</label>
+    <span>{{ user.lastName }}</span>
+  </div>
+ 
+  <div class="profile-field">
+    <label>Email:</label>
+    <span>{{ user.email }}</span>
+  </div>
+
+  <button class="update-button" (click)="navigateToEdit()">Update</button>
+
+</div>
+ 
+<div *ngIf="loading" class="profile-container">
+  <h2>Loading profile...</h2>
+</div>
+ 
+<div *ngIf="errorMessage" class="profile-container">
+  <h2>{{ errorMessage }}</h2>
+</div>
+ 
+ 
