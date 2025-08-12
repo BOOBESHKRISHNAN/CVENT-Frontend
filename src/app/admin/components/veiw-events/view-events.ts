@@ -46,10 +46,5 @@ export class Events implements OnInit {
         this.loading = false;
       }
     });
-  }
-
-  
-  
-  
-  
+  } 
 }

@@ -23,24 +23,6 @@
           </div>
         </div>
       </div>
-
-      <!-- <h2>Completed Events</h2> -->
-      <!-- <div *ngIf="!loading && completedEvents.length === 0">
-        No completed events available.
-      </div> -->
-      <div *ngIf="!loading && completedEvents.length > 0" class="event-list">
-        <div class="event-card" *ngFor="let event of completedEvents">
-          <div class="event-header">
-            <h3>{{ event.title }}</h3>
-          </div>
-          <p><strong>Starts:</strong> {{ event.startDate | date: 'longDate' }}</p>
-          <p><strong>Location:</strong> {{ event.location.name }}</p>
-          <p><strong>Organizer Name:</strong> {{ event.organizerName }}</p>
-        </div>
-      </div>
-
-      <!-- Your existing content ends here -->
-
     </div>
   </div>
 </div>

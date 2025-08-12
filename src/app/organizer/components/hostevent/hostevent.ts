@@ -59,10 +59,6 @@ export class Hostevent implements OnInit{
          alert(this.successMessage);
          this.router.navigate(['/organizer-dashboard']);
 
-      // setTimeout(() => {
-      //   this.router.navigate(['/organizer-dashboard']);
-      // }, 500); // 1 second delay
-
       },
       
       error: (err) => {

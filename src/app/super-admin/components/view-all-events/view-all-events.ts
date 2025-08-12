@@ -1,12 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
 import { AppEvent, EventDTO } from '../../../super-admin/models/event.model';
-// import { EditEventService } from '../../services/event.service';
 import { Router, RouterModule } from '@angular/router';
 import { EditEventService } from '../../services/edit-event';
-// import { EventService } from '../../services/event.service';
-// import { AppEvent, EventDTO} from '../../../super-admin/models/event.model';
-
 
 @Component({
   selector: 'app-events',
@@ -21,7 +17,6 @@ export class ViewAllEvents implements OnInit {
   upcomingEvents: AppEvent[] = [];
   completedEvents: AppEvent[] = [];
   loading = true;
-
 
   constructor(private eventService: EditEventService ,private router: Router) {}
 
@@ -47,7 +42,7 @@ export class ViewAllEvents implements OnInit {
         }));
   
         this.upcomingEvents = this.events.filter(event => new Date(event.endDate) >= now);
-        this.completedEvents = this.events.filter(event => new Date(event.endDate) < now);
+        // this.completedEvents = this.events.filter(event => new Date(event.endDate) < now);
   
         this.loading = false;
       },
@@ -59,7 +54,7 @@ export class ViewAllEvents implements OnInit {
   }
   editEvent(event: AppEvent): void {
     console.log('Edit clicked for event:', event);
-    this.router.navigate(['/admin-dashboard/admin/event/edit', event.id]);
+    this.router.navigate(['/super-admin-dashboard/events/edit', event.id]);
   }
 
   deleteEvent(id: number): void {

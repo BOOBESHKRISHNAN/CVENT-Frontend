@@ -46,8 +46,8 @@ export class ViewAllEvents implements OnInit {
         }));
   
         this.upcomingEvents = this.events.filter(event => new Date(event.endDate) >= now);
-        this.completedEvents = this.events.filter(event => new Date(event.endDate) < now);
-  
+        // this.completedEvents = this.events.filter(event => new Date(event.endDate) < now);
+
         this.loading = false;
       },
       error: (err: any) => {
@@ -66,7 +66,7 @@ export class ViewAllEvents implements OnInit {
       this.eventService.deleteEventById(id).subscribe({
         next: () => {
           alert('Event deleted successfully!');
-          this.fetchEvents(); // Refresh list
+          this.fetchEvents(); 
         },
         error: (err: any) => {
           console.error('Failed to delete event:', err);

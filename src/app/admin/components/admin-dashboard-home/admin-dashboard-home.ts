@@ -13,15 +13,15 @@ import { CommonModule } from '@angular/common';
 })
 
 export class AdminDashboardHome {
-  eventsList: EventCount[] = [
-    { title: 'Annual Meetup', date: '2025-08-20' },
-    { title: 'System Upgrade', date: '2025-09-01' },
-    { title: 'Quarterly Review', date: '2025-08-25' }
-  ];
+  // eventsList: EventCount[] = [
+  //   { title: 'Annual Meetup', date: '2025-08-20' },
+  //   { title: 'System Upgrade', date: '2025-09-01' },
+  //   { title: 'Quarterly Review', date: '2025-08-25' }
+  // ];
 
-  applyFilter() {
-    this.eventsList = this.eventsList.filter(event => event.date.startsWith('2025-08'));
-  }
+  // applyFilter() {
+  //   this.eventsList = this.eventsList.filter(event => event.date.startsWith('2025-08'));
+  // }
   roleCounts = {
     admins: 0,
     organizers: 0,

@@ -3,99 +3,106 @@ html {
   margin: 0;
   padding: 0;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #f4f7f9; /* Light background for the page */
-  color: #333; /* Default text color */
+  background-color: #f4f7f9; 
+  /* color: #333;  */
 }
  
 /* Header Styling */
 .header {
-  background-color: #fff; /* White background for header */
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
-  position: sticky; /* Makes header stick to the top when scrolling */
+  background-color: #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); 
+  position: sticky; 
   top: 0;
-  z-index: 1000; /* Ensures header is above other content */
+  z-index: 1000;
 }
  
 .navbar {
   display: flex;
-  justify-content: space-between; /* Puts logo on left, buttons on right */
-  align-items: center; /* Vertically centers items */
-  padding: 1rem 5%; /* Padding around the navbar content */
+  justify-content: space-between; 
+  align-items: center;
+  padding: 1rem 5%; 
 }
  
 .logo {
   font-size: 2.3rem;
   font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
   font-weight: bolder;
-  color: #af06b5; /* Primary blue color for logo */
+  color: #af06b5; 
 }
  
 .nav-links button {
-  background-color: #af06b5bc; /* Blue background for buttons */
-  color: #fff; /* White text on buttons */
+  background-color: #af06b5bc; 
+  color: #fff;
   border: none;
   padding: 0.75rem 1.5rem;
   font-size: 1rem;
   font-weight: 600;
-  border-radius: 5px; /* Rounded corners for buttons */
+  border-radius: 5px; 
   cursor: pointer;
-  transition: background-color 0.3s ease; /* Smooth hover effect */
-  margin-left: 1rem; /* Space between buttons */
+  transition: background-color 0.3s ease; 
+  margin-left: 1rem; 
 }
  
 .nav-links button:hover {
-  background-color:#af06b5; /* Darker blue on hover */
+  background-color:#af06b5; 
 }
  
 /* Main Content Area */
 .main-content {
-  padding: 2rem 5%; /* Padding around the main content sections */
+  padding: 2rem 5%; 
 }
  
 /* Hero Section Styling */
 .hero {
   text-align: center;
   padding: 4rem 0;
-  background: linear-gradient(135deg, #eaf2ff, #ffffff); /* Light blue to white gradient */
   border-radius: 10px;
   margin-bottom: 3rem;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05); /* Soft shadow */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+  background-image: url('/assets/bg2.jpg') ; 
+  
+   
 }
  
 .hero h1 {
   font-size: 3rem;
-  color: #1a237e; /* Dark blue heading */
+  color: #ffffff; 
   margin-bottom: 0.5rem;
 }
  
 .hero p {
   font-size: 1.2rem;
-  color: #555;
+  color: #ffffff;
   max-width: 600px;
-  margin: 0 auto; /* Centers the paragraph */
+  margin: 0 auto; 
 }
  
 /* About Us Section Styling */
+
+.about-us h2 {
+  font-size: 2rem;
+  color: #ffffff;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
 .about-us {
-  background-color: #fff;
+  /* background-color: #1d142c5a; */
+  margin-top: 50px;
   padding: 2.5rem;
   border-radius: 10px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
   margin-bottom: 3rem; /* Space below this section */
+  background-image: url('/assets/bg2.jpg');
 }
  
-.about-us h2 {
-  font-size: 2rem;
-  color: #1a237e;
-  text-align: center;
-  margin-bottom: 1.5rem;
-}
+
  
 .about-us p {
   font-size: 1.1rem;
   line-height: 1.6; /* Improved readability */
   margin-bottom: 1rem;
   text-align: justify; /* Justified text for a clean look */
+  color: #ffffff;
 }
  
 /* Upcoming Events Section Styling */
@@ -109,7 +116,7 @@ html {
  
 .upcoming-events h2 {
   font-size: 2rem;
-  color: #af06b5bc;
+ color: #ffffff;
   text-align: center;
   margin-bottom: 2rem;
 }
@@ -197,7 +204,13 @@ html {
 .view-details-btn:hover {
   background-color: #af06b5; /* Darker green on hover */
 }
- 
+
+.upcoming-events{
+  background-image: url('/assets/home1.jpg');
+  background-color: rgba(0, 0, 0, 0.3);
+  object-fit: cover;
+}
+
 /* Footer Styling */
 .footer {
   text-align: center;
